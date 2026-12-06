@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1eb">
+  <meta name="description" content="Sparverius Ventures is an independent venture development company exploring, developing, and commercializing new ideas, technologies, and businesses.">
+  <title>Sparverius Ventures — Exploring what comes next</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    :root {
+      --paper: #f3f1eb;
+      --ink: #202923;
+      --muted: #68716a;
+      --line: #d8d8ce;
+      --accent: #a65e3e;
+      --deep: #26372f;
+      --white: #fbfaf6;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .shell { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
+    .topbar {
+      height: 94px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+    }
+    .mark {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-name {
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 31px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--accent); }
+    .nav .contact-link {
+      color: var(--ink);
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 5px;
+    }
+
+    .hero {
+      min-height: 590px;
+      display: grid;
+      grid-template-columns: 1.18fr .82fr;
+      align-items: center;
+      gap: 70px;
+      padding: 92px 0 105px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+    }
+    h1 {
+      max-width: 690px;
+      margin: 28px 0 25px;
+      font-family: var(--serif);
+      font-size: clamp(58px, 7.1vw, 96px);
+      font-weight: 400;
+      letter-spacing: -.065em;
+      line-height: .99;
+    }
+    h1 em { color: var(--accent); font-weight: 400; }
+    .hero-copy {
+      max-width: 510px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.85;
+    }
+    .hero-aside {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 0 10px 34px;
+      border-left: 1px solid var(--line);
+    }
+    .hero-logo {
+      display: block;
+      width: min(100%, 390px);
+      height: auto;
+      margin: auto auto 0;
+      object-fit: contain;
+    }
+    .aside-note {
+      max-width: 260px;
+      margin: 22px 0 0 auto;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.45;
+      text-align: right;
+    }
+
+    .intro-band {
+      background: var(--deep);
+      color: var(--white);
+      padding: 63px 0 67px;
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 70px;
+      align-items: start;
+    }
+    .section-kicker {
+      margin: 8px 0 0;
+      color: #c7a28f;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .intro-band p {
+      max-width: 730px;
+      margin: 0;
+      color: #e4e5dc;
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.42;
+      letter-spacing: -.02em;
+    }
+
+    .content { padding: 105px 0 110px; }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 55px;
+    }
+    .section-heading h2 {
+      margin: 12px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 56px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+    }
+    .section-heading p {
+      max-width: 300px;
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .card {
+      min-height: 245px;
+      padding: 28px 30px 32px 0;
+    }
+    .card + .card {
+      padding-left: 30px;
+      border-left: 1px solid var(--line);
+    }
+    .card-number {
+      color: var(--accent);
+      font-family: var(--serif);
+      font-size: 17px;
+    }
+    .card h3 {
+      margin: 35px 0 13px;
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 400;
+      letter-spacing: -.025em;
+    }
+    .card p {
+      max-width: 290px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .approach {
+      background: #e9e7df;
+      padding: 86px 0 90px;
+    }
+    .approach-grid {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 80px;
+    }
+    .approach h2 {
+      margin: 12px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(39px, 5vw, 58px);
+      font-weight: 400;
+      letter-spacing: -.05em;
+      line-height: 1.06;
+    }
+    .approach-copy {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+    .approach-copy p { margin: 0 0 18px; }
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 34px;
+      padding-top: 25px;
+      border-top: 1px solid #cecec3;
+    }
+    .principle strong {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 400;
+    }
+    .principle span {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .contact {
+      padding: 100px 0 105px;
+      text-align: center;
+    }
+    .contact h2 {
+      margin: 18px 0 15px;
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 68px);
+      font-weight: 400;
+      letter-spacing: -.05em;
+    }
+    .contact p {
+      max-width: 440px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .email-link {
+      display: inline-block;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--accent);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 21px;
+      text-decoration: none;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 25px 0;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+    .footer-identity {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-identity img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      opacity: .8;
+    }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 40px, 560px); }
+      .topbar { height: 76px; }
+      .nav { gap: 16px; }
+      .nav a:not(.contact-link) { display: none; }
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 42px;
+        padding: 78px 0 75px;
+      }
+      h1 { font-size: clamp(58px, 15vw, 82px); }
+      .hero-aside {
+        min-height: 300px;
+        padding: 0;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding-top: 28px;
+      }
+      .hero-logo { width: min(100%, 330px); }
+      .aside-note { margin-top: 5px; }
+      .intro-grid, .approach-grid { grid-template-columns: 1fr; gap: 25px; }
+      .intro-band { padding: 48px 0 52px; }
+      .content { padding: 76px 0 80px; }
+      .section-heading { display: block; margin-bottom: 35px; }
+      .section-heading p { margin-top: 18px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: auto; padding: 25px 0 29px; }
+      .card + .card { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .card h3 { margin-top: 20px; }
+      .approach { padding: 70px 0; }
+      .principles { grid-template-columns: 1fr; gap: 20px; }
+      .contact { padding: 78px 0 85px; }
+      .footer-inner { flex-direction: column; gap: 9px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#top" aria-label="Sparverius Ventures home">
+      <img class="mark" src="falcon-color.png" alt="">
+      <span class="brand-name">Sparverius Ventures</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#company">Company</a>
+      <a href="#approach">Approach</a>
+      <a class="contact-link" href="#contact">Get in touch</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">Independent venture development</div>
+        <h1 id="hero-title">Exploring<br>what comes <em>next.</em></h1>
+        <p class="hero-copy">
+          Sparverius Ventures is an independent venture development company
+          focused on exploring, developing, and commercializing new ideas,
+          technologies, and businesses.
+        </p>
+      </div>
+      <aside class="hero-aside" aria-label="Sparverius Ventures falcon logo">
+        <img class="hero-logo" src="logo-color.png" alt="Sparverius Ventures falcon logo in navy, slate blue, and rust">
+        <p class="aside-note">Curiosity is a starting point.<br>Making something real is the work.</p>
+      </aside>
+    </section>
+
+    <section class="intro-band" id="company">
+      <div class="shell intro-grid">
+        <div class="section-kicker">The company</div>
+        <p>
+          We explore promising ideas, test their potential, and develop the
+          concepts, capabilities, and businesses that can emerge from them.
+        </p>
+      </div>
+    </section>
+
+    <section class="shell content" aria-labelledby="work-title">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">From possibility to practice</div>
+          <h2 id="work-title">Ideas are only<br>the beginning.</h2>
+        </div>
+        <p>
+          Venture development is a process of asking better questions,
+          learning through experimentation, and turning insight into action.
+        </p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="card-number">01</span>
+          <h3>Explore</h3>
+          <p>Investigate emerging opportunities, overlooked problems, and ideas worth examining.</p>
+        </article>
+        <article class="card">
+          <span class="card-number">02</span>
+          <h3>Develop</h3>
+          <p>Test assumptions, build early concepts, and discover what is technically and commercially possible.</p>
+        </article>
+        <article class="card">
+          <span class="card-number">03</span>
+          <h3>Build</h3>
+          <p>Advance the strongest opportunities into products, services, and independent ventures.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="approach" id="approach">
+      <div class="shell approach-grid">
+        <div>
+          <div class="eyebrow">Our approach</div>
+          <h2>Thoughtful<br>by design.<br>Practical by nature.</h2>
+        </div>
+        <div class="approach-copy">
+          <p>
+            We believe good ventures begin with clear thinking and disciplined
+            experimentation. Not every idea becomes a business, and not every
+            promising opportunity follows a straight line.
+          </p>
+          <p>
+            Our work is intentionally exploratory: understand the problem,
+            challenge assumptions, make useful things, and follow the evidence.
+          </p>
+          <div class="principles">
+            <div class="principle">
+              <strong>Curiosity</strong>
+              <span>Look beyond the obvious.</span>
+            </div>
+            <div class="principle">
+              <strong>Experimentation</strong>
+              <span>Learn by testing ideas in the real world.</span>
+            </div>
+            <div class="principle">
+              <strong>Independence</strong>
+              <span>Choose the right path for each opportunity.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell contact" id="contact">
+      <div class="eyebrow" style="justify-content:center">Start a conversation</div>
+      <h2>Have an idea worth exploring?</h2>
+      <p>
+        We welcome thoughtful inquiries, potential collaborations, and
+        conversations about interesting problems.
+      </p>
+      <a class="email-link" href="mailto:info@sparveriusventures.com">info@sparveriusventures.com</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>© 2026 Sparverius Ventures LLC</span>
+      <span class="footer-identity"><img src="falcon-mono.png" alt="" aria-hidden="true">Denver, Colorado</span>
+    </div>
+  </footer>
+</body>
+</html>
